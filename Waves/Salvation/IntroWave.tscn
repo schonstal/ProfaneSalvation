@@ -1,13 +1,14 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=15 format=2]
 
 [ext_resource path="res://Waves/Salvation/TimeBonusValue.gd" type="Script" id=1]
+[ext_resource path="res://Waves/Salvation/TotalScore.gd" type="Script" id=2]
 [ext_resource path="res://Waves/TitleWave.gd" type="Script" id=3]
 [ext_resource path="res://UI/TitleCard/VerseLine.png" type="Texture" id=4]
 [ext_resource path="res://Waves/Salvation/TimeValue.gd" type="Script" id=5]
 
 [sub_resource type="Animation" id=1]
 resource_name = "Fade"
-length = 2.6
+length = 5.0
 tracks/0/type = "value"
 tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
@@ -19,6 +20,33 @@ tracks/0/keys = {
 "transitions": PoolRealArray( 1, 1, 1 ),
 "update": 0,
 "values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 1, 5 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ), Color( 0, 0, 0, 1 ) ]
+}
+
+[sub_resource type="Animation" id=11]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 1 ) ]
 }
 
 [sub_resource type="DynamicFontData" id=2]
@@ -44,16 +72,24 @@ size = 64
 font_data = SubResource( 4 )
 
 [sub_resource type="Curve" id=10]
-_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+_data = [ Vector2( 0, 0 ), 0.0, 0.0, 0, 0, Vector2( 0.509585, 0.690184 ), 1.38684, 1.38684, 0, 0, Vector2( 1, 1 ), 0.0, 0.0, 0, 0 ]
 
 [node name="IntroWave" type="Node2D"]
 z_index = -1
 script = ExtResource( 3 )
-complete_time = 1.0
+complete_time = 1e+06
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "Fade"
 anims/Fade = SubResource( 1 )
+anims/RESET = SubResource( 11 )
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_right = 1920.0
+margin_bottom = 1080.0
+color = Color( 0, 0, 0, 1 )
 
 [node name="Control" type="Control" parent="."]
 anchor_right = 1.0
@@ -93,7 +129,7 @@ margin_bottom = 605.0
 texture = ExtResource( 4 )
 stretch_mode = 4
 
-[node name="Label" type="Label" parent="Control/VBoxContainer"]
+[node name="TotalScore" type="Label" parent="Control/VBoxContainer"]
 margin_top = 609.0
 margin_right = 2981.0
 margin_bottom = 774.0
@@ -106,6 +142,7 @@ custom_fonts/font = SubResource( 3 )
 text = "Total Score: 257,645"
 align = 1
 valign = 2
+script = ExtResource( 2 )
 
 [node name="Time" type="HBoxContainer" parent="Control/VBoxContainer"]
 margin_top = 778.0

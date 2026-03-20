@@ -2,4 +2,4 @@ extends Label
 
 
 func _ready():
-  text = "Score: %s" % Game.scene.score
+  text = "Score: %s" % Util.format_int(Game.scene.score)
