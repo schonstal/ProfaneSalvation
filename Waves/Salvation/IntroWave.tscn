@@ -1,7 +1,6 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=13 format=2]
 
-[ext_resource path="res://UI/Fonts/Pirata_One-128.tres" type="DynamicFont" id=1]
-[ext_resource path="res://UI/Fonts/Pirata.tres" type="DynamicFont" id=2]
+[ext_resource path="res://Waves/Salvation/TimeBonusValue.gd" type="Script" id=1]
 [ext_resource path="res://Waves/TitleWave.gd" type="Script" id=3]
 [ext_resource path="res://UI/TitleCard/VerseLine.png" type="Texture" id=4]
 [ext_resource path="res://Waves/Salvation/TimeValue.gd" type="Script" id=5]
@@ -16,18 +15,36 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0, 0.3, 2.3, 2.6 ),
-"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.3, 2.3 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
 "update": 0,
-"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 0 ) ]
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ), Color( 1, 1, 1, 1 ) ]
 }
 
 [sub_resource type="DynamicFontData" id=2]
 font_path = "res://UI/Fonts/Pirata_One/PirataOne-Regular.ttf"
 
+[sub_resource type="DynamicFont" id=9]
+size = 72
+font_data = SubResource( 2 )
+
 [sub_resource type="DynamicFont" id=3]
 size = 128
 font_data = SubResource( 2 )
+
+[sub_resource type="DynamicFontData" id=4]
+font_path = "res://UI/Fonts/Pirata_One/PirataOne-Regular.ttf"
+
+[sub_resource type="DynamicFont" id=6]
+size = 64
+font_data = SubResource( 4 )
+
+[sub_resource type="DynamicFont" id=7]
+size = 64
+font_data = SubResource( 4 )
+
+[sub_resource type="Curve" id=10]
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
 
 [node name="IntroWave" type="Node2D"]
 z_index = -1
@@ -54,83 +71,101 @@ margin_right = 1490.5
 margin_bottom = 692.0
 alignment = 1
 
-[node name="VerseNumber" type="Label" parent="Control/VBoxContainer"]
-margin_top = 435.0
+[node name="Title" type="Label" parent="Control/VBoxContainer"]
+margin_top = 436.0
 margin_right = 2981.0
-margin_bottom = 535.0
-rect_min_size = Vector2( 0, 100 )
-custom_fonts/font = ExtResource( 2 )
-text = "Result"
+margin_bottom = 530.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
+custom_constants/shadow_offset_y = 4
+custom_fonts/font = SubResource( 9 )
+text = "Profane Salvation"
 align = 1
-valign = 1
+valign = 2
 
 [node name="TextureRect" type="TextureRect" parent="Control/VBoxContainer"]
-modulate = Color( 0.454902, 0.454902, 0.454902, 1 )
-margin_top = 539.0
+modulate = Color( 0.94902, 0.894118, 0.501961, 1 )
+margin_top = 534.0
 margin_right = 2981.0
-margin_bottom = 610.0
+margin_bottom = 605.0
 texture = ExtResource( 4 )
 stretch_mode = 4
 
-[node name="Time" type="HBoxContainer" parent="Control/VBoxContainer"]
-margin_top = 614.0
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+margin_top = 609.0
 margin_right = 2981.0
-margin_bottom = 779.0
+margin_bottom = 774.0
+grow_horizontal = 0
+size_flags_horizontal = 3
+custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
+custom_constants/shadow_offset_y = 4
+custom_fonts/font = SubResource( 3 )
+text = "Total Score: 257,645"
+align = 1
+valign = 2
+
+[node name="Time" type="HBoxContainer" parent="Control/VBoxContainer"]
+margin_top = 778.0
+margin_right = 2981.0
+margin_bottom = 861.0
 alignment = 1
 
 [node name="Label" type="Label" parent="Control/VBoxContainer/Time"]
 margin_right = 1488.0
-margin_bottom = 165.0
+margin_bottom = 83.0
 size_flags_horizontal = 3
 custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_colors/font_color_shadow = Color( 0.576471, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
 custom_constants/shadow_offset_y = 4
-custom_fonts/font = ExtResource( 1 )
-text = "Time:  "
+custom_fonts/font = SubResource( 6 )
+text = "Time:              "
 align = 2
 valign = 2
 
 [node name="Value" type="Label" parent="Control/VBoxContainer/Time"]
 margin_left = 1492.0
 margin_right = 2981.0
-margin_bottom = 165.0
+margin_bottom = 83.0
 size_flags_horizontal = 3
 custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_colors/font_color_shadow = Color( 0.576471, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
 custom_constants/shadow_offset_y = 4
-custom_fonts/font = ExtResource( 1 )
-text = "00:00.00"
+custom_fonts/font = SubResource( 7 )
+text = "          09:30.00"
 valign = 2
 script = ExtResource( 5 )
 
-[node name="Score" type="HBoxContainer" parent="Control/VBoxContainer"]
-margin_top = 783.0
+[node name="Time Bonus" type="HBoxContainer" parent="Control/VBoxContainer"]
+margin_top = 865.0
 margin_right = 2981.0
 margin_bottom = 948.0
-custom_constants/separation = 40
 alignment = 1
 
-[node name="Label" type="Label" parent="Control/VBoxContainer/Score"]
-margin_right = 1470.0
-margin_bottom = 165.0
-grow_horizontal = 0
+[node name="Label" type="Label" parent="Control/VBoxContainer/Time Bonus"]
+margin_right = 1488.0
+margin_bottom = 83.0
 size_flags_horizontal = 3
 custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_colors/font_color_shadow = Color( 0.576471, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
 custom_constants/shadow_offset_y = 4
-custom_fonts/font = SubResource( 3 )
-text = "Score:"
+custom_fonts/font = SubResource( 6 )
+text = "Time Bonus:  "
 align = 2
 valign = 2
 
-[node name="Value" type="Label" parent="Control/VBoxContainer/Score"]
-margin_left = 1510.0
+[node name="Value" type="Label" parent="Control/VBoxContainer/Time Bonus"]
+margin_left = 1492.0
 margin_right = 2981.0
-margin_bottom = 165.0
+margin_bottom = 83.0
 size_flags_horizontal = 3
 custom_colors/font_color = Color( 1, 1, 1, 1 )
-custom_colors/font_color_shadow = Color( 0.576471, 0, 0, 1 )
+custom_colors/font_color_shadow = Color( 0.556863, 0.301961, 0.113725, 1 )
 custom_constants/shadow_offset_y = 4
-custom_fonts/font = ExtResource( 1 )
-text = "12000"
+custom_fonts/font = SubResource( 7 )
+text = "          50,000"
 valign = 2
+script = ExtResource( 1 )
+bonus_curve = SubResource( 10 )

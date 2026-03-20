@@ -172,7 +172,6 @@ position = Vector2( -0.099762, -24.5295 )
 script = ExtResource( 3 )
 
 [node name="Wings" type="Sprite" parent="."]
-editor/display_folded = true
 texture = ExtResource( 4 )
 hframes = 4
 
@@ -235,4 +234,3 @@ stream = ExtResource( 14 )
 
 [node name="ShieldFull" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 15 )
-

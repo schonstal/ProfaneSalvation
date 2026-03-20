@@ -10,9 +10,10 @@ script = null
 [node name="VerseNumber" parent="VBoxContainer" index="0"]
 margin_top = 355.0
 margin_bottom = 455.0
-text = "Chapter Complete"
+text = "Verse Complete"
 
 [node name="TextureRect" parent="VBoxContainer" index="1"]
+modulate = Color( 0.454902, 0.454902, 0.454902, 1 )
 margin_top = 459.0
 margin_bottom = 530.0
 
@@ -22,5 +23,5 @@ margin_bottom = 649.0
 rect_min_size = Vector2( 0, 115 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
 custom_fonts/font = ExtResource( 2 )
-text = "Score: 1234567890"
+text = "Score: 5,355"
 script = ExtResource( 3 )

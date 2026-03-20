@@ -36,6 +36,7 @@ func _enter_tree():
 
 func _ready():
   EventBus.connect("upgrade_collected", self, "_on_upgrade_collected")
+  EventBus.connect("chapter_complete", self, "_on_chapter_complete")
   Engine.time_scale = 1
   reset_score()
 
@@ -70,3 +71,6 @@ func shake(duration = 0.5, frequency = 60, amplitude = 25):
 func _on_upgrade_collected():
   Game.gun_level += 1
   Overlay.fade(Color(0.9, 0.7, 0.2, 0.6), Color(0.9, 0.7, 0.2, 0), 0.3)
+
+func _on_chapter_complete():
+  Game.total_score += score

@@ -10,6 +10,7 @@ export var halos_per_pip = 25
 export var shoot_rate = 0.2
 export var deflect_buffer_time = 0.2
 export var flash_interval = 0.04
+export var debug_invuln = false
 
 var dead = false
 
@@ -121,6 +122,8 @@ func update_flash(delta):
   $Wings.modulate = $Sprite.modulate
 
 func hurt(damage):
+  if debug_invuln:
+    return
   if invulnerable && damage < 100:
     return
 
