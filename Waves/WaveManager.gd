@@ -21,7 +21,6 @@ func _on_wave_completed(name):
   else:
     MusicPlayer.play_file("res://Music/gameplay.ogg")
 
-  print(name, " completed")
   wave_index += 1
 
   if wave_index < waves.size():

@@ -28,7 +28,6 @@ export(Resource) var explosion_scene = preload("res://Projectiles/Chain/ChainExp
 
 func _ready():
   if !Engine.editor_hint:
-    print("hello")
     link_animation.play("Idle")
     blade_animation.play("Idle")
 

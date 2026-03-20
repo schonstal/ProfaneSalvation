@@ -67,16 +67,12 @@ func _on_BlueLord_fade_in_completed():
   spawn_pattern()
 
 func _on_BlueLord_fade_out_completed():
-  print("why")
   wait_timer.start(phase_transition_time)
   if phase == 1:
-    print("1")
     blue_lord.global_position = Vector2(1920 / 2 - 200, 1080 / 2 - 200)
   if phase == 2:
-    print("2")
     blue_lord.global_position = Vector2(1920 / 2 + 200, 1080 / 2 - 200)
   elif phase == 3:
-    print("3")
     blue_lord.global_position = Vector2(1920 / 2, 1080 / 2 - 200)
 
 func _on_WaitTimer_timeout():

@@ -21,7 +21,6 @@ var halos = 6
 var finished = false
 
 func _ready():
-	print("Spawner _ready")
 	summon_circle.target_color = color
 	# Editor only
 	if placeholder != null:
@@ -87,7 +86,6 @@ func _on_BlackHole_animation_finished(name):
 			Game.scene.current_wave.call_deferred('add_child', scene)
 
 func _on_spawn():
-	print_stack()
 	if enemy != null && enemy.get_parent() == null:
 		Game.scene.current_wave.add_child(enemy)
 		enemy.global_position = global_position
