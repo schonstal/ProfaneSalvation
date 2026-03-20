@@ -20,8 +20,7 @@ margin_bottom = 530.0
 margin_top = 534.0
 margin_bottom = 649.0
 rect_min_size = Vector2( 0, 115 )
-custom_fonts/font = ExtResource( 2 )
 custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_fonts/font = ExtResource( 2 )
 text = "Score: 1234567890"
 script = ExtResource( 3 )
-

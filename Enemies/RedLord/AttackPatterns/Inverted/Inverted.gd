@@ -20,15 +20,15 @@ func _ready():
   wait_timer.set_name("WaitTimer")
   wait_timer.wait_time = wait_time
   wait_timer.one_shot = true
-  wait_timer.start()
   add_child(wait_timer)
+  wait_timer.start()
 
   upgrade_timer = Timer.new()
   upgrade_timer.set_name("UpgradeTimer")
   upgrade_timer.wait_time = upgrade_time
   upgrade_timer.one_shot = true
-  upgrade_timer.start()
   add_child(upgrade_timer)
+  upgrade_timer.start()
 
   upgrade_timer.connect("timeout", self, "_on_UpgradeTimer_timeout")
   wait_timer.connect("timeout", self, "_on_WaitTimer_timeout")
@@ -38,7 +38,7 @@ func _ready():
   twist.global_position = center
   red_lord.global_position = center
 
-func _process(delta):
+func _process(_delta):
   twist.global_position = center
 
 func _on_WaitTimer_timeout():

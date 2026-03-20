@@ -35,8 +35,8 @@ func _ready():
   wait_timer.set_name("WaitTimer")
   wait_timer.wait_time = wait_time
   wait_timer.one_shot = true
-  wait_timer.start()
   add_child(wait_timer)
+  wait_timer.start()
 
   shoot_timer = Timer.new()
   shoot_timer.set_name("ShootTimer")
@@ -77,7 +77,6 @@ func _on_ShootTimer_timeout():
 
 func shoot():
   offset += offset_increment * TAU
-  var speed = bullet_speed
 
   Util.spawn_full_circle({
       "position": global_position + spawn_offset,

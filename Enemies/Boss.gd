@@ -117,8 +117,8 @@ func fade_out():
 
   fade_tween.start()
 
-func _on_Enemy_hurt(health, _max_health):
-  EventBus.emit_signal("boss_hurt", health)
+func _on_Enemy_hurt(hp, _max_health):
+  EventBus.emit_signal("boss_hurt", hp)
 
 func _on_Enemy_died():
   EventBus.emit_signal("chapter_complete")
@@ -133,8 +133,8 @@ func _on_Enemy_died():
   Overlay.fade(Color(1, 1, 1, 0.4), Color(1, 1, 1, 0), 0.3)
 
   for i in range(0, 2):
-    var health = health_scene.instance()
-    Game.scene.items.call_deferred("add_child", health)
-    health.global_position = Vector2(1920 / 2 - 100 + 100 * i, 100)
+    var hp = health_scene.instance()
+    Game.scene.items.call_deferred("add_child", hp)
+    hp.global_position = Vector2(1920 / 2 - 100 + 100 * i, 100)
 
   queue_free()

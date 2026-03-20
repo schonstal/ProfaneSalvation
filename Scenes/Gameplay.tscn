@@ -96,18 +96,15 @@ __meta__ = {
 script = ExtResource( 15 )
 
 [node name="Walls" type="Node2D" parent="."]
-editor/display_folded = true
 visible = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Walls"]
-editor/display_folded = true
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D"]
 shape = SubResource( 1 )
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Walls"]
-editor/display_folded = true
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D3"]
@@ -115,7 +112,6 @@ position = Vector2( 957.031, -40 )
 shape = SubResource( 2 )
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="Walls"]
-editor/display_folded = true
 position = Vector2( 0, 1160 )
 collision_mask = 3
 
@@ -134,7 +130,6 @@ shape = SubResource( 1 )
 position = Vector2( -7.22644, 11.438 )
 
 [node name="HUDLayer" type="CanvasLayer" parent="."]
-editor/display_folded = true
 layer = 3
 
 [node name="HUD" parent="HUDLayer" instance=ExtResource( 17 )]
@@ -143,7 +138,6 @@ layer = 3
 layer = 10
 
 [node name="PauseLayer" type="CanvasLayer" parent="."]
-editor/display_folded = true
 layer = 100
 
 [node name="Pause" type="Control" parent="PauseLayer"]
@@ -157,4 +151,3 @@ script = ExtResource( 18 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color( 0, 0, 0, 0.784314 )
-

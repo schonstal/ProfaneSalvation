@@ -7,4 +7,3 @@
 
 [node name="IntroWave" parent="." instance=ExtResource( 1 )]
 scene = ExtResource( 2 )
-

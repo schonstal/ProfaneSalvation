@@ -8,6 +8,7 @@ var high_score = 0
 var target_scene
 var wave = 0
 var gun_level = 0
+var start_time = 0.0
 
 func initialize():
   scene = $'../World'
@@ -23,8 +24,8 @@ func _on_chapter_complete():
 func reset():
   Game.change_scene("res://Scenes/Gameplay.tscn", false)
 
-func change_scene(scene, fade_music = true):
-  target_scene = scene
+func change_scene(new_scene, fade_music = true):
+  target_scene = new_scene
   Overlay.fade(Color(0, 0, 0, 0), Color(0, 0, 0, 1), 0.3)
 
   if fade_music:

@@ -11,4 +11,3 @@ scene = ExtResource( 2 )
 
 [node name="RedLordWave" parent="." instance=ExtResource( 1 )]
 scene = ExtResource( 3 )
-

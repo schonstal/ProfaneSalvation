@@ -16,10 +16,10 @@ var spawn_timer:Timer
 signal spawn
 
 func _ready():
+  print("EnemySpawn _ready")
   spawn_timer = Timer.new()
   spawn_timer.one_shot = true
   spawn_timer.connect("timeout", self, "_on_Spawn_timer_timeout")
-  spawn_timer.set_name("SpawnTimer")
   add_child(spawn_timer)
 
   spawn_timer.start(spawn_time)

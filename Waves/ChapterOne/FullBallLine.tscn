@@ -36,4 +36,3 @@ position = Vector2( 1344, -60 )
 
 [node name="Exploder10" parent="." instance=ExtResource( 2 )]
 position = Vector2( 1472, -60 )
-

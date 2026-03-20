@@ -19,15 +19,15 @@ func _ready():
   wait_timer.set_name("WaitTimer")
   wait_timer.wait_time = wait_time
   wait_timer.one_shot = true
-  wait_timer.start()
   add_child(wait_timer)
+  wait_timer.start()
 
   activate_timer = Timer.new()
   activate_timer.set_name("WaitTimer")
   activate_timer.wait_time = activate_time
   activate_timer.one_shot = true
-  activate_timer.start()
   add_child(activate_timer)
+  activate_timer.start()
 
   wait_timer.connect("timeout", self, "_on_WaitTimer_timeout")
   activate_timer.connect("timeout", self, "_on_ActivateTimer_timeout")

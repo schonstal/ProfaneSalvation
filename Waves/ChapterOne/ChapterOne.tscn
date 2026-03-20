@@ -35,4 +35,3 @@ scene = ExtResource( 8 )
 
 [node name="ShootyBats" parent="." instance=ExtResource( 1 )]
 scene = ExtResource( 9 )
-

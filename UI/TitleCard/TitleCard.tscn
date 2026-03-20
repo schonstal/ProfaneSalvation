@@ -55,10 +55,10 @@ stretch_mode = 4
 margin_top = 509.0
 margin_right = 1920.0
 margin_bottom = 674.0
-custom_fonts/font = ExtResource( 4 )
 custom_colors/font_color = Color( 1, 1, 1, 1 )
 custom_colors/font_color_shadow = Color( 0.576471, 0, 0, 1 )
 custom_constants/shadow_offset_y = 4
+custom_fonts/font = ExtResource( 4 )
 text = "Deliverance"
 align = 1
 valign = 2
@@ -66,4 +66,3 @@ valign = 2
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "Fade"
 anims/Fade = SubResource( 1 )
-

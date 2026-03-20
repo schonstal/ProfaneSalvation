@@ -29,16 +29,16 @@ func _ready():
     duration_timer.set_name("DurationTimer")
     duration_timer.wait_time = duration
     duration_timer.one_shot = true
-    duration_timer.start()
     add_child(duration_timer)
+    duration_timer.start()
 
     duration_timer.connect("timeout", self, "_on_DurationTimer_timeout")
 
   spawn_timer = Timer.new()
   spawn_timer.set_name("SpawnTimer")
   spawn_timer.wait_time = spawn_time
-  spawn_timer.start()
   add_child(spawn_timer)
+  spawn_timer.start()
 
   spawn_timer.connect("timeout", self, "_on_SpawnTimer_timeout")
 

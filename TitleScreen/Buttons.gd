@@ -14,6 +14,7 @@ func _ready():
 func _on_NewGameButton_pressed():
   Game.wave = 0
   Game.gun_level = 0
+  Game.start_time = Time.get_unix_time_from_system()
   MusicPlayer.stop()
   Game.change_scene("res://Scenes/Gameplay.tscn")
 

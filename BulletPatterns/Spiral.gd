@@ -19,8 +19,8 @@ func _ready():
   spawn_timer = Timer.new()
   spawn_timer.set_name("SpawnTimer")
   spawn_timer.wait_time = spawn_time
-  spawn_timer.start()
   add_child(spawn_timer)
+  spawn_timer.start()
 
   spawn_timer.connect("timeout", self, "_on_SpawnTimer_timeout")
 

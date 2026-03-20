@@ -49,8 +49,8 @@ func _ready():
       shoot_timer.set_name("WaitTimer")
       shoot_timer.wait_time = shoot_delay
       shoot_timer.one_shot = true
-      shoot_timer.start()
       add_child(shoot_timer)
+      shoot_timer.start()
 
       shoot_timer.connect("timeout", self, "_on_ShootTimer_timeout")
 
@@ -62,8 +62,8 @@ func _ready():
       duration_timer.set_name("WaitTimer")
       duration_timer.wait_time = duration
       duration_timer.one_shot = true
-      duration_timer.start()
       add_child(duration_timer)
+      duration_timer.start()
 
       duration_timer.connect("timeout", self, "_on_DurationTimer_timeout")
 

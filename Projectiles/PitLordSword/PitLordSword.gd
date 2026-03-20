@@ -28,16 +28,16 @@ func _ready():
   wait_timer.set_name("WaitTimer")
   wait_timer.wait_time = wait_time - delay
   wait_timer.one_shot = true
-  wait_timer.start()
   add_child(wait_timer)
+  wait_timer.start()
 
   if delay > 0:
     init_timer = Timer.new()
     init_timer.set_name("InitTimer")
     init_timer.wait_time = delay
     init_timer.one_shot = true
-    init_timer.start()
     add_child(init_timer)
+    init_timer.start()
 
     init_timer.connect("timeout", self, "_on_InitTimer_timeout")
   else:

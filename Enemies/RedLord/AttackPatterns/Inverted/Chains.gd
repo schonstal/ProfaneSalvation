@@ -10,8 +10,8 @@ func _ready():
   die_timer.set_name("DieTimer")
   die_timer.wait_time = 8.0
   die_timer.one_shot = true
-  die_timer.start()
   add_child(die_timer)
+  die_timer.start()
 
   die_timer.connect("timeout", self, "_on_DieTimer_timeout")
 

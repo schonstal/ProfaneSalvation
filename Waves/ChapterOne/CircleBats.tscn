@@ -67,4 +67,3 @@ position = Vector2( 1160, 400 )
 movement = Vector2( -200, 200 )
 velocity = Vector2( 0, 0 )
 shoot_time = 0.1
-

@@ -23,4 +23,3 @@ scene = ExtResource( 5 )
 
 [node name="DoubleCrossedChainWave" parent="." instance=ExtResource( 1 )]
 scene = ExtResource( 6 )
-

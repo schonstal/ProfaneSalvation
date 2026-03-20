@@ -17,8 +17,8 @@ func _ready():
   wait_timer.set_name("SpawnTimer")
   wait_timer.wait_time = wait_time
   wait_timer.one_shot = true
-  wait_timer.start()
   add_child(wait_timer)
+  wait_timer.start()
 
   wait_timer.connect("timeout", self, "_on_WaitTimer_timeout")
   pit_lord.connect("move_completed", self, "_on_PitLord_move_completed")

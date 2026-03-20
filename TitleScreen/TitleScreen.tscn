@@ -48,4 +48,3 @@ margin_right = 1482.0
 margin_bottom = 324.0
 
 [node name="Background" parent="." instance=ExtResource( 5 )]
-

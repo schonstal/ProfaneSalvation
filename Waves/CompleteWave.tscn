@@ -9,4 +9,3 @@ script = ExtResource( 1 )
 complete_time = 3.0
 
 [node name="ChapterComplete" parent="." instance=ExtResource( 2 )]
-

@@ -27,4 +27,3 @@ summon_time = 1.5
 movement = Vector2( -50, 0 )
 velocity = Vector2( 0, 0 )
 shoot_time = 0.175
-

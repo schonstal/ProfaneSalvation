@@ -33,8 +33,8 @@ func _ready():
   else:
     shoot_timer.wait_time = period / 2
   shoot_timer.one_shot = true
-  shoot_timer.start()
   add_child(shoot_timer)
+  shoot_timer.start()
 
   shoot_timer.connect("timeout", self, "_on_ShootTimer_timeout")
   animation.connect("animation_finished", self, "_on_AnimationPlayer_animation_finished")

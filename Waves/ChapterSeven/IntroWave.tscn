@@ -7,4 +7,3 @@
 [node name="TitleCard" parent="." index="0"]
 title = "Renaissance"
 verse = "Verse Seven"
-

@@ -9,7 +9,7 @@ func _ready():
   enemy.connect("died", self, "_on_Enemy_died")
   animation.connect("animation_finished", self, "_on_AnimationPlayer_animation_finished")
 
-func _process(delta):
+func _process(_delta):
   enemy.global_rotation = 0
 
   if enemy.global_position.y > 1200:

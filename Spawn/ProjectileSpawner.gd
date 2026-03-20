@@ -8,7 +8,7 @@ onready var delay_timer = $DelayTimer
 export var delay = 1.0
 export var summon_time = 1.0
 
-export(Resource) var bullet_pattern = preload("res://BulletPatterns/Lines.tscn")
+export(Resource) var bullet_pattern = preload("res://Enemies/BloodBat/Lines.tscn")
 var halo_scene = preload("res://Items/Halo/Halo.tscn")
 
 var wave_name
@@ -25,8 +25,8 @@ func _ready():
   summon_timer = Timer.new()
   summon_timer.set_name("ShootTimer")
   summon_timer.one_shot = true
-  summon_timer.start()
   add_child(summon_timer)
+  summon_timer.start()
 
   EventBus.connect("chapter_complete", self, "_on_chapter_complete")
   EventBus.connect("wave_completed", self, "_on_wave_completed")
